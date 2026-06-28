@@ -1,0 +1,13 @@
+# Netlify configuration for the Equilibrium Growth Fund dashboard.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# index.html is served automatically at the site root — no redirect needed.
+
+# Route live-data requests through the serverless Yahoo proxy (no CORS issues)
+[[redirects]]
+  from = "/yahoo/*"
+  to = "/.netlify/functions/yahoo/:splat"
+  status = 200
+  force = true
